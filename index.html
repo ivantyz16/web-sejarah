@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sejarah Nusantara</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #c1121f;
+      --secondary: #003366;
+      --accent: #ffdd00;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --text: #333;
+    }
+
+    body {
+      background-color: var(--light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 0;
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    
+    .nav-link {
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 150px 20px;
+      color: white;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 0, 0, 0.85) 0%, rgba(255, 255, 255, 0.85) 100%);
+    }
+    
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('img/indonesia.jpg') no-repeat center center/cover;
+      z-index: -2;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 8px rgba(0,0,0,.7);
+      margin-bottom: 1rem;
+    }
+    
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 4px rgba(0,0,0,.5);
+    }
+    
+    .hero .btn-hero {
+      margin-top: 2rem;
+      background-color: var(--accent);
+      color: var(--dark);
+      border: none;
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .hero .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Section Headers */
+    .section-header {
+      position: relative;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    
+    .section-header h2 {
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .card-title {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Timeline */
+    .timeline-container {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--primary);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item:hover {
+      transform: translateX(5px);
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 25px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+    
+    .timeline-item h5 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .timeline-item p {
+      margin-bottom: 0;
+    }
+
+    /* Read More Button */
+    .btn-readmore {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--primary);
+      background-color: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-radius: 50px;
+      padding: 8px 20px;
+      text-decoration: none;
+    }
+    
+    .btn-readmore:hover {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 5px 15px rgba(193,18,31,0.3);
+    }
+    
+    .btn-readmore i {
+      margin-left: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-readmore[aria-expanded="true"] i {
+      transform: rotate(180deg);
+    }
+
+    /* Tokoh Cards */
+    .tokoh-card {
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .tokoh-card .card-img-top {
+      height: 280px;
+      object-fit: cover;
+      border-bottom: 3px solid var(--primary);
+    }
+    
+    .tokoh-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .tokoh-card .card-title {
+      color: var(--secondary);
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      margin-top: 70px;
+    }
+    
+    .social-icons {
+      margin-bottom: 15px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--accent);
+      color: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 100px 15px;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .card img {
+        height: 200px;
+      }
+      
+      .timeline::before {
+        left: 0;
+      }
+      
+      .timeline-item::before {
+        left: -22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-landmark me-2"></i>Web Sejarah
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#artikel">Artikel</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tokoh">Tokoh</a></li>
+        <li class="nav-item"><a class="nav-link" href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container">
+    <h1>Sejarah Indonesia</h1>
+    <p>Mengenal kisah perjuangan para tokoh sejarah di Indonesia</p>
+    <a href="#artikel" class="btn btn-hero">Jelajahi Sejarah <i class="fas fa-arrow-down ms-2"></i></a>
+  </div>
+</section>
+
+<!-- Artikel -->
+<section id="artikel" class="container my-5 py-5">
+  <div class="section-header">
+    <h2>Artikel Sejarah</h2>
+  </div>
+  <div class="row">
+
+    <!-- Artikel Budi Utomo -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/Bagaimana Sikap Para Tokoh Dalam Menghadapi Jepang.jpg" class="card-img-top" alt="Budi Utomo">
+        <div class="card-body">
+          <h5 class="card-title">Sejarah Organisasi Budi Utomo</h5>
+          <p>
+            Budi Utomo merupakan organisasi modern pertama di Indonesia yang didirikan pada
+            tanggal 20 Mei 1908 oleh dr. Soetomo bersama para mahasiswa STOVIA di Jakarta.
+            Organisasi ini menandai lahirnya kebangkitan nasional, di mana rakyat Indonesia
+            mulai menyadari pentingnya persatuan untuk melawan penjajahan Belanda.
+          </p>
+          <div class="collapse" id="budiUtomoContent">
+            <p>
+              Awalnya, Budi Utomo berfokus pada bidang pendidikan, kebudayaan, dan sosial.
+              Mereka berusaha meningkatkan taraf hidup rakyat melalui pendidikan yang lebih baik
+              dan semangat kebangsaan. Meskipun tidak secara langsung melakukan perlawanan fisik
+              terhadap Belanda, peran Budi Utomo sangat besar karena menumbuhkan kesadaran
+              nasionalisme di kalangan masyarakat terpelajar.
+            </p>
+            <p>
+              Keanggotaan Budi Utomo sebagian besar berasal dari kalangan priyayi Jawa dan
+              mahasiswa, sehingga gerakannya terbatas di awal. Namun, organisasi ini berhasil
+              membuka jalan bagi lahirnya organisasi-organisasi nasional lainnya seperti Sarekat Islam,
+              Indische Partij, hingga Perhimpunan Indonesia.
+            </p>
+            <p>
+              Budi Utomo akhirnya tidak aktif lagi menjelang tahun 1930-an, tetapi warisannya tetap
+              hidup. Tanggal berdirinya, 20 Mei, kini diperingati sebagai <b>Hari Kebangkitan Nasional</b>
+              di Indonesia.
+            </p>
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#budiUtomoContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+     <!-- Artikel Sumpah Pemuda -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/sumpahpemuda.jpg" class="card-img-top" alt="Sumpah Pemuda">
+        <div class="card-body">
+          <h5 class="card-title">Sumpah Pemuda 1928</h5>
+          <p>
+            Sumpah Pemuda adalah keputusan Kongres Pemuda Kedua yang diselenggarakan pada
+            27-28 Oktober 1928 di Batavia (Jakarta). Keputusan ini menegaskan cita-cita
+            akan "tanah air Indonesia", "bangsa Indonesia", dan "bahasa Indonesia".
+          </p>
+          <div class="collapse" id="sumpahPemudaContent">
+            <p>
+              Kongres Pemuda Kedua ini dipimpin oleh Sugondo Djojopuspito dan dihadiri oleh
+              perwakilan dari berbagai perkumpulan pemuda di Indonesia. Dalam kongres ini,
+              lagu "Indonesia Raya" karya Wage Rudolf Supratman untuk pertama kalinya
+              diperdengarkan dengan biola.
+            </p>
+            <p>
+              Sumpah Pemuda menjadi bukti bahwa perbedaan suku, agama, dan ras tidak
+              menghalangi persatuan bangsa Indonesia. Peristiwa ini memperkuat semangat
+              nasionalisme dan menjadi landasan penting bagi perjuangan kemerdekaan.
+            </p>
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#sumpahPemudaContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Artikel Proklamasi Kemerdekaan -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/proklamasi_kemerdekaan_bungkarno.jpg" class="card-img-top" alt="Proklamasi Kemerdekaan">
+        <div class="card-body">
+          <h5 class="card-title">Proklamasi Kemerdekaan Indonesia</h5>
+          <p>
+            Proklamasi Kemerdekaan Indonesia dibacakan pada tanggal <b>17 Agustus 1945</b>
+            oleh Ir. Soekarno didampingi Drs. Mohammad Hatta di Jakarta. Peristiwa ini menjadi
+            tonggak lahirnya bangsa Indonesia yang merdeka setelah ratusan tahun dijajah.
+          </p>
+          <div class="collapse" id="proklamasiContent">
+            <p>
+              Pembacaan proklamasi dilakukan dengan sederhana, dihadiri oleh tokoh-tokoh pergerakan
+              serta masyarakat sekitar. Meski tanpa upacara megah, proklamasi ini memiliki makna
+              yang sangat besar karena menegaskan kemerdekaan bangsa Indonesia di hadapan dunia.
+            </p>
+            <p>
+              Naskah proklamasi disusun di rumah Laksamana Maeda pada malam 16 Agustus 1945,
+              setelah melalui perdebatan antara golongan tua dan golongan muda.
+              Akhirnya, diputuskan untuk membacakan proklamasi keesokan harinya.
+            </p>
+            <p>
+              Dengan lantang, Ir. Soekarno membacakan teks proklamasi, diikuti pengibaran
+              bendera Merah Putih oleh Latief Hendraningrat dan Suhud Sastro Kusumo.
+              Peristiwa ini menandai awal perjuangan mempertahankan kemerdekaan dari ancaman Belanda.
+            </p>
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#proklamasiContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artikel Pertempuran Bandung Lautan Api -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/download (1).jpg" class="card-img-top" alt="Bandung Lautan Api">
+        <div class="card-body">
+          <h5 class="card-title">Pertempuran Bandung Lautan Api</h5>
+          <p>
+           Pertempuran Bandung Lautan Api merupakan salah satu peristiwa paling heroik dalam sejarah perjuangan bangsa Indonesia
+            setelah Proklamasi Kemerdekaan pada 17 Agustus 1945. 
+            Peristiwa ini terjadi di kota Bandung, Jawa Barat, pada tanggal 23 Maret 1946, dan dikenal sebagai bentuk perlawanan luar biasa rakyat Indonesia untuk mempertahankan kemerdekaan dari kembalinya penjajahan Belanda.
+          </p>
+          <div class="collapse" id="bandungContent">
+            <p>
+              Setelah proklamasi, rakyat Bandung segera mengambil alih berbagai fasilitas penting dari tangan Jepang dan mulai menjalankan pemerintahan Republik Indonesia.
+               Namun, tidak lama kemudian, pasukan Sekutu (Inggris) datang ke Indonesia dengan alasan melucuti senjata tentara Jepang.
+               Di balik itu, Belanda melalui NICA (Netherlands Indies Civil Administration) memanfaatkan kesempatan tersebut untuk berusaha kembali menguasai Indonesia.
+            </p>
+            <p>
+             Kehadiran Sekutu dan NICA menimbulkan ketegangan di berbagai daerah, termasuk Bandung. 
+             Pasukan Sekutu mulai menduduki gedung-gedung penting, seperti hotel, markas, dan fasilitas publik.
+              Pada tanggal 21 November 1945, Sekutu mengeluarkan ultimatum pertama agar rakyat dan pasukan Indonesia meninggalkan wilayah Bandung utara.
+              Ultimatum ini tentu saja ditolak oleh rakyat dan Tentara Keamanan Rakyat (TKR) karena Bandung adalah bagian dari Republik Indonesia.
+              Meski begitu, karena kekuatan yang tidak seimbang, pasukan Indonesia akhirnya mundur ke Bandung bagian selatan dan terus melanjutkan perlawanan secara gerilya di beberapa wilayah seperti Tegalega, Cicendo, dan Dayeuhkolot.
+
+            </p>
+            <p>
+             Situasi semakin memanas ketika pada tanggal 23 Maret 1946, Sekutu kembali mengeluarkan ultimatum kedua yang memerintahkan agar seluruh pejuang dan warga Bandung meninggalkan kota sepenuhnya.
+              Menanggapi hal itu, para pemimpin rakyat dan TKR melakukan rapat darurat. 
+              Mereka dihadapkan pada pilihan berat antara menyerah atau mempertahankan kehormatan bangsa. 
+              Akhirnya mereka memutuskan untuk membumihanguskan kota Bandung bagian selatan, agar tidak dapat dikuasai oleh pasukan musuh.
+               Semboyan perjuangan rakyat Bandung saat itu berbunyi: “Lebih baik hancur lebur daripada dijajah kembali.”
+
+            </p>
+            <p>
+             Pada malam hari tanggal 23 Maret 1946, rakyat Bandung meninggalkan kota menuju daerah sekitar seperti Cimahi, Soreang, dan Lembang. 
+             Sementara itu, para pejuang mulai menyalakan api dan membakar rumah, gedung, serta fasilitas penting agar tidak digunakan oleh musuh. 
+             Api berkobar hebat dan menyala di seluruh penjuru Bandung selatan hingga langit malam tampak merah menyala. 
+             Kota Bandung pun berubah menjadi “lautan api”, yang kemudian dikenal dengan nama Bandung Lautan Api.
+            </p>
+            <p>
+              Dalam peristiwa ini, muncul tokoh muda yang sangat heroik, yaitu Muhammad Toha dan Ramdan, yang menyusup ke gudang amunisi Sekutu di Dayeuhkolot. 
+              Mereka berhasil meledakkan gudang tersebut, menimbulkan ledakan besar yang menghancurkan banyak perlengkapan perang musuh.
+               Namun, keduanya gugur dalam aksi itu. 
+               Pengorbanan mereka menjadi simbol keberanian dan tekad pemuda Indonesia dalam mempertahankan kemerdekaan.
+            </p>
+            <p>
+              Pertempuran Bandung Lautan Api meninggalkan dampak yang besar. 
+              Secara fisik, kota Bandung bagian selatan hancur lebur, dan ribuan penduduk kehilangan tempat tinggal. 
+              Namun secara moral, rakyat Indonesia justru semakin kuat dan semangat nasionalismenya meningkat.
+               Dunia internasional pun mulai menyadari bahwa rakyat Indonesia benar-benar berjuang untuk mempertahankan kemerdekaannya, bukan sekadar melawan tanpa tujuan.
+            </p>
+            <p>
+              Peristiwa ini menjadi simbol perjuangan dan pengorbanan rakyat Indonesia, bahwa kemerdekaan lebih berharga daripada kehidupan yang nyaman di bawah penjajahan. 
+              Bandung Lautan Api juga menjadi bukti nyata semangat “pantang menyerah”, “rela berkorban”, dan “cinta tanah air” yang membara dalam diri rakyat Indonesia.
+               Untuk mengenang perjuangan tersebut, dibangun Monumen Bandung Lautan Api di Lapangan Tegalega, Bandung, sebagai pengingat semangat juang yang tak pernah padam.
+                Hingga kini, setiap tanggal 23 Maret diperingati sebagai Hari Bandung Lautan Api, untuk menghormati keberanian dan pengorbanan para pejuang yang rela mengorbankan segalanya demi tegaknya kemerdekaan Indonesia.
+            </p>
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#bandungContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Artikel Pertempuran Ambarawa -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/ambrawa.jpg" class="card-img-top" alt="Bandung Lautan Api">
+        <div class="card-body">
+          <h5 class="card-title">Pertempuran Ambrawa</h5>
+          <p>
+            Pertempuran Ambarawa merupakan salah satu peristiwa penting dalam perjuangan
+             bangsa Indonesia mempertahankan kemerdekaan setelah Proklamasi 17 Agustus 1945.
+              Pertempuran ini terjadi di wilayah Ambarawa, Jawa Tengah, pada tanggal 20 November 
+              hingga 15 Desember 1945.
+          </p>
+          <div class="collapse" id="ambarawaContent">
+            <p>
+               Awal mula pertempuran ini berawal dari kedatangan pasukan 
+              Sekutu yang diwakili oleh tentara Inggris ke Semarang dan Ambarawa dengan tujuan resmi untuk melucuti senjata tentara Jepang dan membebaskan tawanan perang Sekutu. Namun,
+               di antara pasukan tersebut ikut pula rombongan NICA (Netherlands Indies Civil Administration) yang berniat mengembalikan kekuasaan Belanda di Indonesia. Kehadiran mereka menimbulkan
+                kecurigaan rakyat, karena terlihat bahwa pasukan NICA berusaha mengambil alih kekuasaan dari pemerintah Republik Indonesia yang baru berdiri.
+            </p>
+            <p>
+             Situasi semakin memanas ketika pihak Sekutu membebaskan dan mempersenjatai tawanan perang Belanda di daerah Magelang dan Ambarawa.
+              Tindakan ini memicu kemarahan rakyat karena dianggap sebagai upaya terselubung untuk menjajah kembali Indonesia. Akibatnya, bentrokan antara Tentara Keamanan Rakyat (TKR) dan pasukan Sekutu tidak dapat dihindari. 
+              Pada tanggal 20 November 1945, pasukan Sekutu yang berada di Magelang mulai diserang oleh pejuang Indonesia. Pertempuran hebat pun terjadi hingga Sekutu terdesak mundur ke arah Ambarawa.
+               Kolonel Soedirman, yang saat itu menjabat sebagai Komandan Resimen Banyumas, kemudian turun langsung memimpin pasukan TKR dan rakyat untuk mengepung Ambarawa.
+
+
+            </p>
+            <br>
+            <p>
+              Pasukan Indonesia menggunakan taktik perang gerilya dan pengepungan dari berbagai arah untuk melemahkan posisi musuh. 
+              Setelah melalui serangkaian pertempuran sengit, pada tanggal 12 Desember 1945 Kolonel Soedirman melancarkan serangan besar yang dikenal dengan *taktik “Supit Urang”. 
+              Taktik ini dilakukan dengan cara menyerang musuh dari dua sisi sayap secara serentak sehingga pasukan Sekutu terjebak di tengah dan tidak bisa keluar.
+               Pertempuran berlangsung selama tiga hari dengan semangat juang tinggi dari pasukan TKR dan rakyat. Akhirnya, pada **15 Desember 1945*, pasukan Indonesia berhasil merebut kembali Ambarawa dari tangan Sekutu.
+
+            </p>
+            <p>
+              Kemenangan ini menjadi simbol keberhasilan strategi militer Indonesia pada masa awal revolusi kemerdekaan. 
+              Selain menunjukkan kecerdikan taktik perang yang dipimpin oleh Kolonel Soedirman, pertempuran ini juga memperlihatkan kuatnya persatuan antara rakyat dan tentara dalam mempertahankan kemerdekaan. 
+              Sebagai penghargaan atas kemenangan tersebut, dibangun *Monumen Palagan Ambarawa* di lokasi pertempuran. 
+              Pertempuran Ambarawa pun menjadi salah satu bukti nyata bahwa semangat juang dan persatuan bangsa Indonesia mampu mengalahkan pasukan asing yang memiliki persenjataan lebih modern.
+               Peristiwa ini tidak hanya memperkokoh posisi Republik Indonesia di mata dunia, tetapi juga meneguhkan semangat perjuangan rakyat dalam mempertahankan kemerdekaan yang telah diperjuangkan dengan darah dan pengorbanan.
+            </p>
+            <p>
+              Pertempuran Ambarawa menjadi simbol perjuangan dan pengorbanan rakyat Indonesia,
+              bahwa kemerdekaan lebih berharga daripada kehidupan yang nyaman di bawah penjajahan.
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#ambarawaContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artikel Pertempuran Bandung Lautan Api -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <img src="img/medan.jpg" class="card-img-top" alt="Bandung Lautan Api">
+        <div class="card-body">
+          <h5 class="card-title"> Pertempuran Medan Area (1945–1946)</h5>
+          <p>  
+          Pertempuran Medan Area merupakan salah satu peristiwa penting dalam sejarah perjuangan bangsa Indonesia dalam mempertahankan kemerdekaan di wilayah Sumatera Utara.
+          Pertempuran ini terjadi di kota Medan dan sekitarnya antara bulan Oktober 1945 hingga awal tahun 1946.
+          </p>
+          <div class="collapse" id="medanContent">
+            <p>
+              Asal mula peristiwa ini berawal setelah Indonesia memproklamasikan kemerdekaannya pada 17 Agustus 1945. 
+              Rakyat Medan menyambut kemerdekaan dengan penuh semangat dan segera membentuk pemerintahan daerah serta badan-badan keamanan seperti Tentara Keamanan Rakyat (TKR) untuk menjaga kedaulatan wilayahnya.
+               Namun, keadaan berubah ketika pasukan Sekutu yang diwakili oleh tentara Inggris mendarat di Medan pada tanggal 9 Oktober 1945, dengan alasan untuk melucuti senjata tentara Jepang dan membebaskan tawanan perang Sekutu.
+
+            </p>
+            <p>
+            Kedatangan pasukan Sekutu ternyata juga disertai oleh NICA (Netherlands Indies Civil Administration) yang berusaha mengembalikan kekuasaan Belanda di Indonesia. 
+            Tindakan mereka menimbulkan ketegangan antara rakyat Indonesia dan pihak Sekutu. 
+            Konflik mulai memuncak ketika pasukan NICA mulai bertindak sewenang-wenang, menduduki kantor-kantor pemerintahan, dan menurunkan bendera Merah Putih dari berbagai tempat di kota Medan. 
+            Tindakan tersebut memancing kemarahan rakyat Medan.
+             Puncaknya terjadi pada 13 Oktober 1945, ketika seorang pemuda Indonesia menurunkan bendera Belanda yang berkibar di Hotel Oranje (kini Hotel Dharma Deli). Aksi ini memicu bentrokan bersenjata antara pejuang Indonesia dan pasukan Sekutu yang dibantu oleh NICA.
+            </p>
+            <br>
+            <p>
+             Sejak saat itu, pertempuran besar-besaran meletus di berbagai sudut kota Medan dan sekitarnya.
+              Rakyat dan pasukan TKR bersatu melakukan perlawanan dengan persenjataan seadanya, seperti senjata rampasan Jepang dan senjata tradisional. 
+              Sementara itu, pasukan Sekutu menggunakan persenjataan modern, termasuk tank dan pesawat tempur. 
+              Meskipun demikian, semangat juang rakyat Medan tidak surut sedikit pun. Pertempuran berlangsung sengit, 
+              dan karena tekanan pasukan Sekutu yang semakin kuat, para pejuang Indonesia terpaksa mundur ke daerah sekitar, seperti Pulo Brayan, Binjai, dan Delitua, untuk melanjutkan perlawanan secara gerilya.
+
+            </p>
+            <p>
+             Dalam upaya mengatur strategi perlawanan, para pemimpin pejuang kemudian membentuk Komando Pertempuran Medan Area pada tanggal 10 Desember 1945,
+              dengan tujuan untuk mengoordinasikan seluruh kekuatan rakyat dan TKR di wilayah tersebut.
+               Pertempuran terus berlanjut hingga pertengahan tahun 1946.
+                Meskipun secara militer pasukan Indonesia tidak mampu mengalahkan kekuatan Sekutu dan NICA, namun semangat perjuangan rakyat Medan membuktikan tekad kuat untuk mempertahankan kemerdekaan.
+
+            </p>
+            <p>
+             Pertempuran Medan Area memiliki makna penting dalam sejarah Indonesia, karena menunjukkan bahwa semangat perlawanan terhadap penjajahan tidak hanya terjadi di Pulau Jawa,
+              tetapi juga menyebar ke seluruh nusantara. Rakyat Sumatera Utara, khususnya Medan, memperlihatkan keberanian luar biasa dalam menghadapi pasukan asing yang jauh lebih kuat.
+               Sebagai penghormatan atas perjuangan tersebut, dibangun Monumen Medan Area di Jalan Sutomo, Medan, sebagai simbol semangat juang dan pengorbanan rakyat dalam mempertahankan kemerdekaan Indonesia. 
+             Pertempuran ini menjadi bukti nyata bahwa kemerdekaan Indonesia dipertahankan dengan darah, semangat, dan pengorbanan tanpa batas dari seluruh rakyatnya.
+          </div>
+          <a class="btn-readmore mt-3" data-bs-toggle="collapse" href="#medanContent" role="button">
+            Baca Selengkapnya <i class="fas fa-chevron-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+   
+  </div>
+</section>
+
+
+<!-- Tokoh -->
+<section id="tokoh" class="container my-5 py-5">
+  <div class="section-header">
+    <h2>Tokoh Sejarah</h2>
+  </div>
+  <div class="row">
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/soetomo.jpg" class="card-img-top" alt="Soetomo">
+        <div class="card-body">
+          <h5 class="card-title">Soetomo</h5>
+          <p>dr. Soetomo (1888–1938) adalah pendiri Budi Utomo, organisasi modern pertama di Indonesia. Ia menjadi tokoh penting Kebangkitan Nasional dan aktif memperjuangkan persatuan bangsa.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/Sukarno.jpg" class="card-img-top" alt="Soekarno">
+        <div class="card-body">
+          <h5 class="card-title">Ir. Soekarno</h5>
+          <p>Soekarno (1901–1970) adalah Presiden pertama Republik Indonesia yang dikenal sebagai orator ulung dan penggerak utama pergerakan kemerdekaan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/muhammad hatta.jpg" class="card-img-top" alt="Hatta">
+        <div class="card-body">
+          <h5 class="card-title">Drs. Mohammad Hatta</h5>
+          <p>Mohammad Hatta (1902–1980) adalah Wakil Presiden pertama Republik Indonesia yang dikenal sebagai bapak koperasi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/Muhammad Toha, tokoh  pahlawan dalam peristiwa Bandung Lautan Api.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title">Muhammad Toha & Ramdan</h5>
+          <p>Muhammad Toha (1927–1946) dan Ramdan adalah pejuang muda dalam peristiwa Bandung Lautan Api; Toha gugur setelah meledakkan gudang amunisi Belanda, sedangkan Ramdan turut berjuang hingga akhir.</p>
+        </div>
+      </div>
+    </div>
+    <br>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/sultan syahir.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title"> Sutan Syahrir</h5>
+          <p> lahir pada tanggal 5 Maret 1909- 9 April 1966 ,Perdana Menteri pertama Indonesia; aktif dalam pergerakan kemerdekaan dan diplomasi politik pada awal kemerdekaan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/supranoto.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title">Soerjopranoto</h5>
+          <p> lahir pada tahun 1900-an (perkiraan)Tokoh pemuda Indonesia yang aktif dalam pergerakan nasional, berperan dalam Kongres Pemuda II (1928) yang melahirkan Sumpah Pemuda.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/sarmidi.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title">Sarmidi Mangunsarkoro</h5>
+          <p>lahir pada tahun 1900-an (perkiraan) Fokus pada pendidikan dan kebudayaan, ikut merumuskan arah pendidikan nasional dan mendukung persatuan pemuda di kongres.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/subarjo.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title"> Achmad Soebardjo</h5>
+          <p> lahir pada tanggal (22 Februari 1896 - 1 Juni 1978),Tokoh diplomasi kemerdekaan Indonesia,ikut mempersiapkan proklamasi kemerdekaan 17 Agustus 1945; menjadi Menteri Luar Negeri pertama.</p>
+        </div>
+      </div>
+    </div>
+     <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/lentkol s.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title"> Letkol Sutan Muhammad Hasan</h5>
+          <p> lahir pada tahun 1910-an (perkiraan) sebagai Pemimpin perlawanan rakyat Medan Area (1945–1947)</p>
+        </div>
+      </div>
+    </div>
+     <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/ah jong.webp" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title">Tjong A Fie</h5>
+          <p>lahir pada tahun  ( 1860 - 1921),seorang Pengusaha dan tokoh masyarakat Medan mendukung logistik perjuangan rakyat dalam pertempuran Medan Area.</p>
+        </div>
+      </div>
+    </div>
+     <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/sudirman.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title"> Kolonel Soedirman</h5>
+          <p>Lahir pada tanggal (24 Januari 1916 - 29 Januari 1950),seorang Panglima besar TNI; memimpin pasukan Indonesia dalam Pertempuran Ambarawa (1945) dan strategi perang gerilya melawan Belanda.</p>
+        </div>
+      </div>
+    </div>
+     <div class="col-sm-6 col-md-3 mb-4">
+      <div class="card tokoh-card shadow-sm h-100">
+        <img src="img/slamet.jpg" class="card-img-top" alt="Muhammad Toha">
+        <div class="card-body">
+          <h5 class="card-title">  Letkol Slamet Rijadi</h5>
+          <p>lahir pada tanggal  (3 Januari 1927 - 7 November 1949),seorang  Komandan lapangan dalam Pertempuran Ambarawa; terkenal karena aksi heroiknya melawan pasukan Sekutu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Timeline -->
+<section id="timeline" class="container my-5 py-5">
+  <div class="section-header">
+    <h2>Timeline Peristiwa</h2>
+  </div>
+  <div class="timeline-container">
+    <div class="timeline">
+      <div class="timeline-item">
+        <h5>20 Mei 1908</h5>
+        <p>Berdirinya Budi Utomo, menandai awal Kebangkitan Nasional Indonesia.</p>
+      </div>
+      <div class="timeline-item">
+        <h5>28 Oktober 1928</h5>
+        <p>Sumpah Pemuda, deklarasi persatuan pemuda Indonesia.</p>
+      </div>
+      <div class="timeline-item">
+        <h5>17 Agustus 1945</h5>
+        <p>Proklamasi Kemerdekaan Indonesia.</p>
+      </div>
+      <div class="timeline-item">
+        <h5>10 Oktober 1945 – 15 Februari 1947</h5>
+        <p>Pertempuran Medan Area .</p>
+      </div>
+      <div class="timeline-item">
+        <h5>20 Oktober – 15 Desember 1945</h5>
+        <p>Pertempuran Ambarawa.</p>
+      </div>
+      <div class="timeline-item">
+        <h5>23 Maret 1946</h5>
+        <p>Pertempuran Bandung Lautan Api.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>&copy; 2025 Web Sejarah | Dibuat dengan ❤️ oleh Kelompok 9
+      no 1. Anisa nurul hasanah (9430)
+      no 2. Ivan Kurniawan (9444)
+      no 3. Lianchika Agustin p  (9445)
+    </p>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<a href="#" class="back-to-top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Back to top button
+  const backToTopButton = document.querySelector('.back-to-top');
+  
+  window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+      backToTopButton.classList.add('show');
+    } else {
+      backToTopButton.classList.remove('show');
+    }
+  });
+  
+  backToTopButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.pageYOffset > 50) {
+      navbar.style.padding = '0.5rem 0';
+      navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+    } else {
+      navbar.style.padding = '1rem 0';
+      navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+    }
+  });
+</script>
+</body>
+</html>
